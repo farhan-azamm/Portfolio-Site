@@ -1,8 +1,7 @@
-*{
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-	font-family: "Poppins", sans-serif;
 }
 
 html {
@@ -16,20 +15,19 @@ body {
     position: fixed;
     top: 0;
     left: 0;
-    display: grid;
-    place-items: center;
+    display: block;
     width: 100%;
     height: 100dvh;
     min-height: 100%;
 	overflow: hidden;
 	overscroll-behavior: none;
 	touch-action: none;
+	font-family: 'Libre Baskerville', Georgia, serif;
 	background: radial-gradient(ellipse at 50% 42%, #24243a 0%, #0c0c19 45%, #000008 100%);
 }
 
 /* Reveal the portfolio as one complete view, after Turn.js has sized it. */
-body.is-loading .social-links,
-body.is-loading .turn-hint {
+body.is-loading .social-links {
     visibility: hidden;
 }
 
@@ -111,39 +109,28 @@ body:not(.is-loading) .loader {
     outline: none;
 }
 
-.turn-hint {
-    position: fixed;
-    z-index: 10;
-    max-width: calc(100% - 32px);
-    padding: 0;
-    transform: translateX(-50%);
-    color: rgba(255, 255, 255, 0.78);
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 17px;
-    font-weight: 600;
-    line-height: 1.35;
-    letter-spacing: 0.03em;
-    text-align: center;
-    text-transform: uppercase;
-    pointer-events: none;
+.book-stage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
 }
 
 .flipbook {
-    position: relative;
-    top: 32px;
+    /* Turn.js writes inline width/height (and a fixed position on narrow
+       screens), so the book stays pinned to the top of the stage. */
+    position: relative !important;
+    top: 0 !important;
+    left: 0 !important;
     visibility: hidden;
     box-shadow: 0 28px 72px rgba(0, 0, 0, 0.72), 0 8px 20px rgba(0, 0, 0, 0.5);
-    /* width/height are now set dynamically by turn.js in index.html
-       based on screen size, so no fixed dimensions here */
 }
 
 .flipbook.is-ready {
     visibility: visible;
 }
-
-
-
-
 
 .flipbook .page {
     background: white;
@@ -155,6 +142,15 @@ body:not(.is-loading) .loader {
     border: 1px solid rgba(0, 0, 0, 0.11);
 }
 
+img {
+    -webkit-user-drag: none;
+    -moz-user-drag: none;
+    user-drag: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+
 .page img{
 	width: 100%;
     height: 100%;
@@ -162,24 +158,7 @@ body:not(.is-loading) .loader {
 	margin: auto;
 }
 
-.page-number {
-  position: absolute;
-  top: 16px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-family: "Bodoni Moda", serif;
-  font-size: 14px;
-  color: rgba(0, 0, 0, 0.5);
-  letter-spacing: 0.15em;
-  z-index: 20;
-  pointer-events: none;
-}
-
 @media (max-width: 1100px) {
-    .flipbook {
-        top: 0;
-    }
-
     .social-links {
         top: auto;
         bottom: 12px;
@@ -190,14 +169,6 @@ body:not(.is-loading) .loader {
 }
 
 @media (max-width: 768px) {
-    .flipbook {
-        position: fixed !important;
-        top: 50% !important;
-        left: 50% !important;
-        margin: 0 !important;
-        transform: translate(-50%, -50%);
-    }
-
     .social-links {
         top: auto;
         bottom: 12px;
@@ -223,21 +194,21 @@ body:not(.is-loading) .loader {
         transform: translateY(-2px);
     }
 
-    .turn-hint {
-        max-width: calc(100% - 20px);
-        font-size: 11px;
-    }
-
-    .page-number {
-        font-size: 8px;
-        top: 10px;
-    }
-
 }
 
-@media (max-width: 480px) {
-    .page-number {
-        font-size: 7px;
-        top: 6px;
+/* Landscape phones: the social bar shrinks so the book keeps its height */
+@media (max-height: 520px) and (max-width: 1100px) {
+    .social-links {
+        bottom: 6px;
+        gap: 4px;
+        padding: 5px 8px;
+        border-radius: 8px;
+    }
+
+    .social-links a,
+    .social-links button {
+        width: 34px;
+        height: 34px;
+        font-size: 18px;
     }
 }

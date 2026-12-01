@@ -1,16 +1,48 @@
-.flipbook .page:has(.work-page) {
+.cover-page {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.cover-turn {
+  position: absolute;
+  right: clamp(5px, 1.5vw, 14px);
+  bottom: clamp(5px, 1.5vh, 14px);
+  z-index: 6;
+  display: block;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cover-turn img {
+  display: block;
+  width: clamp(30px, 5.4vw, 66px);
+  height: auto;
+  margin: 0;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+  transition: transform 0.25s ease;
+}
+
+.cover-turn:hover img {
+  transform: translateY(-2px) scale(1.04);
+}
+
+.flipbook .page:has(.work-page),
+.flipbook .page:has(.about-page) {
   background: transparent;
   border: none;
   box-shadow: none;
 }
 
-.work-page {
+.work-page,
+.about-page {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  background: #F5F0E7;
+  background: #FAF6EC;
   color: #111111;
+  container-type: size;
   font-family: 'Libre Baskerville', Georgia, serif;
   font-weight: 400;
   padding: 18px 24px 24px;
@@ -36,33 +68,9 @@
   z-index: 1;
 }
 
-.work-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 10px;
-  gap: 18px;
-}
-
-.work-header-label {
-  font-family: 'Libre Baskerville', Georgia, serif;
-  font-size: 10px;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  line-height: 1;
-  color: #111111;
-}
-
-.work-header-line {
-  height: 1px;
-  background: #111111;
-  margin-top: 6px;
-}
-
 .work-main-title {
   font-family: "Bodoni Moda", serif;
-  font-size: 48px;
+  font-size: clamp(15px, 6.2cqh, 50px);
   font-weight: 700;
   line-height: 0.95;
   text-align: center;
@@ -76,41 +84,517 @@
   font-weight: 400;
 }
 
-.work-divider-line {
-  flex: 1;
-  height: 1px;
-  background: #A71919;
+.work-page.carla-page,
+.work-page.art-page {
+  padding: clamp(8px, 2cqh, 18px) clamp(10px, 2.6cqw, 22px);
 }
 
-.work-diamond {
-  width: 7px;
-  height: 7px;
-  background: #A71919;
-  transform: rotate(45deg);
-  flex-shrink: 0;
+.carla-page .work-main-title {
+  align-self: flex-start;
+  font-size: clamp(15px, 4.8cqh, 35px);
+  text-align: left;
+  margin: 0 0 clamp(6px, 2.4cqh, 22px);
 }
 
-.work-intro {
-  text-align: center;
-  font-size: 15px;
-  line-height: 1.35;
-  color: #111111;
-  margin: 0 auto 14px;
-  max-width: 520px;
-  font-weight: 400;
+.art-page .work-main-title {
+  align-self: flex-start;
+  text-align: left;
+  font-size: clamp(15px, 5.2cqh, 38px);
+  margin: 0 0 clamp(6px, 2.4cqh, 22px);
 }
 
-.work-arrow {
+/* Magazine drop cap: oversized red opening letter */
+.carla-sec p::first-letter,
+.art-text::first-letter {
+  float: left;
+  font-family: "Bodoni Moda", serif;
+  font-size: clamp(12px, 4.4cqh, 38px);
+  line-height: 0.7;
+  padding: clamp(1px, 0.5cqh, 4px) clamp(1px, 0.7cqh, 5px) 0 0;
   color: #A71919;
-  margin: 0 8px;
-  font-family: 'Libre Baskerville', Georgia, serif;
+}
+
+.carla-layout {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: clamp(10px, 2.8cqw, 22px);
+  overflow: hidden;
+}
+
+.carla-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(2px, 1.2cqh, 8px);
+  min-height: 0;
+}
+
+.carla-col-right {
+  justify-content: flex-start;
+  gap: clamp(2px, 0.9cqh, 6px);
+}
+
+.carla-col-right .carla-sec:last-child {
+  flex: 1 1 auto;
+}
+
+.carla-sec {
+  padding-top: clamp(1px, 0.8cqh, 6px);
+}
+
+.carla-sec h4 {
+  font-family: "Bodoni Moda", serif;
+  font-size: clamp(9px, 3.2cqh, 34px);
   font-weight: 700;
+  line-height: 1.1;
+  color: #7A1B2E;
+  margin: 0 0 clamp(1px, 0.5cqh, 4px);
+}
+
+.carla-sec p,
+.carla-sec li {
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-size: clamp(9px, 2.66cqh, 30px);
+  line-height: 1.22;
+  color: #111111;
+  margin: 0 0 clamp(1px, 0.28cqh, 2px);
+  text-align: left;
+  hyphens: none;
+}
+
+.carla-shots + p {
+  margin-top: clamp(2px, 0.9cqh, 7px);
+}
+
+.carla-steps {
+  margin: 0;
+  padding-left: clamp(9px, 2.4cqw, 16px);
+}
+
+.carla-steps li {
+  margin-bottom: clamp(1px, 0.4cqh, 4px);
+}
+
+.carla-steps strong {
+  color: #7A1B2E;
+  font-weight: 700;
+}
+
+.carla-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(1px, 0.4cqh, 3px) clamp(4px, 1.2cqw, 9px);
+}
+
+.carla-list li::before {
+  content: "\25AA";
+  color: #7A1B2E;
+  margin-right: 4px;
+  font-size: 0.8em;
+}
+
+.carla-shots {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(3px, 0.8cqw, 7px);
+}
+
+.carla-shot {
+  margin: 0;
+  border: 1px solid rgba(122, 27, 46, 0.3);
+  background: #FFFFFF;
+}
+
+.carla-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 41cqh;
+  object-fit: cover;
+}
+
+@container (max-width: 520px) {
+  .carla-page .work-main-title {
+    font-size: clamp(14px, 4cqh, 29px);
+  }
+}
+
+@container (max-width: 430px) {
+  .carla-sec p,
+  .carla-sec li {
+    font-size: clamp(8.5px, 2.45cqh, 15.5px);
+    line-height: 1.2;
+  }
+
+  .carla-shot img {
+    max-height: 33cqh;
+  }
+}
+
+.work-subtitle {
+  text-align: left;
+  max-width: none;
+  margin: 0 0 clamp(2px, 0.9cqh, 8px);
+}
+
+/* ================= ABOUT PAGE — EDITORIAL MAGAZINE SPREAD ================= */
+
+.work-page.about-page {
+  padding: clamp(9px, 2.3cqh, 22px) clamp(11px, 3.1cqw, 26px) clamp(9px, 1.9cqh, 18px);
+  background: #FAF6EC;
+}
+
+.about-page .work-main-title {
+  align-self: start;
+  font-family: "Bodoni Moda", serif;
+  font-size: clamp(16px, 6.2cqh, 50px);
+  font-weight: 700;
+  line-height: 0.86;
+  letter-spacing: -0.015em;
+  text-align: left;
+  margin: 0 0 clamp(3px, 1.3cqh, 11px);
+  color: #111111;
+}
+
+.about-page .work-main-title .red {
+  color: #7A1B2E;
+  font-weight: 700;
+}
+
+.about-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.06fr 0.94fr;
+  grid-template-areas:
+    "left right"
+    "skills skills";
+  grid-template-rows: 1fr auto;
+  column-gap: clamp(7px, 2.1cqw, 18px);
+  row-gap: clamp(4px, 1.4cqh, 12px);
+  align-content: stretch;
+}
+
+.about-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(3px, 1cqh, 9px);
+  min-height: 0;
+}
+
+.about-col > * {
+  flex: 0 0 auto;
+  min-height: 0;
+}
+
+.about-col-left {
+  grid-area: left;
+}
+
+.about-col-right {
+  grid-area: right;
+}
+
+.about-col-head {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2px, 0.8cqh, 7px);
+  padding: 0 0 clamp(2px, 0.9cqh, 8px);
+}
+
+.about-section {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+}
+
+.about-intro {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.about-skills {
+  grid-area: skills;
+  flex: 0 0 auto;
+  padding: clamp(4px, 1.3cqh, 12px) clamp(6px, 1.9cqw, 15px);
+  border: 1px solid #5C1220;
+  border-radius: 2px;
+  background: linear-gradient(135deg, #8E2233 0%, #7A1B2E 55%, #5C1220 100%);
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.about-skills .about-section-title {
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-size: clamp(10px, 3.3cqh, 27px);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #F7F1E6;
+  margin-bottom: clamp(2px, 0.8cqh, 7px);
+}
+
+.about-skill-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(2px, 0.6cqh, 5px) clamp(3px, 0.9cqw, 7px);
+}
+
+.about-skill-list li {
+  position: relative;
+  overflow: hidden;
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-size: clamp(9px, 1.7cqh, 15px);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: none;
+  line-height: 1.1;
+  color: #F7F1E6;
+  padding: clamp(2px, 0.7cqh, 5px) clamp(5px, 1.5cqw, 13px);
+  border: 1px solid rgba(247, 241, 230, 0.5);
+  background: rgba(247, 241, 230, 0.12);
+  box-shadow: none;
+  white-space: nowrap;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.about-skill-list li::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 32%, rgba(255, 255, 255, 0.38) 50%, transparent 68%);
+  transform: translateX(-130%);
+  transition: transform 0.65s ease;
+}
+
+.about-skill-list li:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.about-skill-list li:hover::after {
+  transform: translateX(130%);
+}
+
+.about-section-title {
+  font-family: "Bodoni Moda", serif;
+  font-size: clamp(9px, 2.35cqh, 20px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.005em;
+  color: #111111;
+  margin: 0 0 clamp(1px, 0.7cqh, 6px);
+}
+
+.about-section p {
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-size: clamp(5.6px, 1.9cqh, 15px);
+  font-weight: 400;
+  line-height: 1.62;
+  color: #111111;
+  margin: 0;
+  text-align: left;
+  hyphens: none;
+  -webkit-hyphens: none;
+}
+
+/* Oversized decorative drop caps */
+.about-section p .hl {
+  color: #A71919;
+  font-weight: 700;
+  font-family: inherit;
+}
+
+.about-intro p {
+  font-size: clamp(8px, 3.3cqh, 44px);
+  line-height: 1.2;
+}
+
+.about-experience p {
+  font-size: clamp(8px, 2.6cqh, 34px);
+  line-height: 1.2;
+}
+
+.about-section p::first-letter {
+  float: left;
+  font-family: "Bodoni Moda", serif;
+  font-size: clamp(13px, 4.6cqh, 40px);
+  font-weight: 900;
+  line-height: 0.68;
+  padding: clamp(1px, 0.5cqh, 4px) clamp(1px, 0.7cqh, 5px) 0 0;
+  color: #7A1B2E;
+}
+
+/* Right column photograph */
+.about-portrait {
+  flex: 1 1 auto;
+  min-height: clamp(54px, 15cqh, 180px);
+  position: relative;
+  margin: 0;
+  border: 1px solid rgba(122, 27, 46, 0.32);
+  background: linear-gradient(155deg, #ded4c4 0%, #c2b3a0 52%, #8f8069 100%);
+  padding: 0;
+}
+
+.about-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  filter: grayscale(0.12) contrast(1.03);
+}
+
+.about-portrait img.is-missing {
+  display: none;
+}
+
+/* Prominent burgundy pull quote */
+.about-quote {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(2px, 0.8cqh, 7px);
+}
+
+.about-quote .about-section-title {
+  color: #1B2A4A;
+}
+
+.about-quote p {
+  font-size: clamp(5.4px, 2.9cqh, 36px);
+  font-style: italic;
+  line-height: 1.22;
+  color: #1B2A4A;
+  text-align: left;
+}
+
+.about-quote p::first-letter {
+  display: none;
+}
+
+@container (max-width: 340px) {
+  .about-intro p {
+    font-size: clamp(7px, 3.15cqh, 24px);
+  }
+
+  .about-experience p {
+    font-size: clamp(6px, 2.55cqh, 19px);
+  }
+
+  .about-quote p {
+    font-size: clamp(5px, 2.3cqh, 18px);
+  }
+
+  .about-page .work-main-title {
+    font-size: clamp(15px, 6cqh, 38px);
+  }
+
+  .about-skills .about-section-title {
+    font-size: clamp(9px, 3.3cqh, 20px);
+  }
+
+  .about-skill-list li {
+    font-size: clamp(8.5px, 1.5cqh, 12px);
+    padding: clamp(1px, 0.5cqh, 4px) clamp(4px, 1.2cqw, 9px);
+  }
+}
+
+/* Very short pages (landscape phones): shrink type so nothing clips */
+@container (max-height: 430px) {
+  .about-page .work-main-title {
+    font-size: clamp(9px, 6.2cqh, 26px);
+    margin-bottom: clamp(1px, 0.6cqh, 4px);
+  }
+
+  .about-section-title,
+  .about-skills .about-section-title {
+    font-size: clamp(6px, 2.35cqh, 14px);
+    margin-bottom: 1px;
+  }
+
+  .about-intro p {
+    font-size: clamp(9px, 3.3cqh, 18px);
+    line-height: 1.16;
+  }
+
+  .about-experience p {
+    font-size: clamp(8.5px, 2.6cqh, 15px);
+    line-height: 1.16;
+  }
+
+  .about-quote p {
+    font-size: clamp(8.5px, 2.9cqh, 15px);
+    line-height: 1.16;
+  }
+
+  .about-section p::first-letter {
+    font-size: clamp(7px, 4.6cqh, 20px);
+  }
+
+  .about-skill-list li {
+    font-size: clamp(8.5px, 1.5cqh, 8.5px);
+    padding: 1px clamp(3px, 1cqw, 6px);
+  }
+
+  .about-portrait {
+    min-height: 26px;
+  }
+
+  .about-col,
+  .about-skills {
+    row-gap: 2px;
+  }
+}
+
+/* Degenerate tiny pages (landscape phones): stack and scroll instead of clipping */
+@container (max-height: 340px) {
+  .about-scroll {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "left"
+      "right"
+      "skills";
+    grid-template-rows: auto auto auto;
+    align-content: start;
+    row-gap: 6px;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .about-col {
+    display: block;
+    min-height: auto;
+  }
+
+  .about-col > * {
+    margin-bottom: 6px;
+  }
+
+  .about-portrait {
+    min-height: 70px;
+  }
 }
 
 .projects {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: clamp(8px, 2.2cqh, 20px);
 }
 
 .projects-scroll {
@@ -135,7 +619,7 @@
   border: 3px solid rgba(167, 25, 25, 0.45);
   border-radius: 10px;
   overflow: hidden;
-  background: #F5F0E7;
+  background: #FAF6EC;
   box-shadow: 0 10px 28px rgba(20, 18, 14, 0.10), 0 3px 10px rgba(20, 18, 14, 0.06);
   text-decoration: none;
   color: inherit;
@@ -179,7 +663,7 @@
 }
 
 .project-info {
-  padding: 16px 18px;
+  padding: clamp(10px, 2.4cqh, 20px) clamp(12px, 2.8cqw, 22px);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -187,7 +671,7 @@
 
 .project-title {
   font-family: "Bodoni Moda", serif;
-  font-size: 22px;
+  font-size: clamp(13px, 3.6cqh, 26px);
   font-weight: 700;
   line-height: 0.95;
   color: #111111;
@@ -203,7 +687,7 @@
 }
 
 .project-desc {
-  font-size: 12px;
+  font-size: clamp(10px, 1.9cqh, 14px);
   line-height: 1.4;
   color: #1c1c1c;
   font-weight: 400;
@@ -211,32 +695,13 @@
 }
 
 .project-cta {
-  margin-top: 10px;
-  font-size: 11px;
+  margin-top: clamp(5px, 1.4cqh, 12px);
+  font-size: clamp(9.5px, 1.6cqh, 12px);
   font-weight: 600;
   color: #A71919;
   text-transform: uppercase;
   letter-spacing: 0.16em;
   font-family: 'Libre Baskerville', Georgia, serif;
-}
-
-.work-footer-divider {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin: 12px auto 8px;
-  max-width: 320px;
-}
-
-.work-footer-text {
-  text-align: center;
-  font-size: 11px;
-  line-height: 1.4;
-  max-width: 420px;
-  margin: 0 auto;
-  color: #2b2b2b;
-  font-weight: 400;
 }
 
 .projects-scroll::-webkit-scrollbar {
@@ -256,89 +721,66 @@
   background: rgba(167, 25, 25, 0.65);
 }
 
-@media (max-width: 480px) {
-  .work-page {
-    padding: 14px 10px 18px;
-  }
+.art-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4px, 1.4cqh, 12px);
+}
 
-  .work-header {
-    margin-bottom: 6px;
-  }
+.art-text {
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-size: clamp(9px, 2.5cqh, 19px);
+  line-height: 1.3;
+  color: #111111;
+  margin: 0;
+  max-width: 52ch;
+  text-align: left;
+  hyphens: none;
+}
 
-  .work-main-title {
-    font-size: 22px;
-    margin: 4px 0 4px;
-  }
+.art-shots {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-auto-rows: max-content;
+  align-content: start;
+  gap: clamp(8px, 2.2cqh, 20px);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
 
-  .work-intro {
-    font-size: 10px;
-    margin-bottom: 8px;
-  }
+.art-shot {
+  margin: 0;
+  min-height: 0;
+  border: 1px solid rgba(122, 27, 46, 0.32);
+  background: #FFFFFF;
+}
 
-  .projects {
-    gap: 32px;
-  }
+.art-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+}
 
+.art-shot img.is-missing {
+  display: none;
+}
+
+@media (max-width: 1024px) {
   .project {
-    border-radius: 8px;
-    margin: 0 8px;
-  }
-
-  .project-info {
-    padding: 12px 12px;
-  }
-
-  .project-title {
-    font-size: 16px;
-  }
-
-  .project-desc {
-    font-size: 10px;
-    line-height: 1.3;
-  }
-
-  .project-cta {
-    font-size: 10px;
-    margin-top: 8px;
-  }
-
-  .project-media {
-    min-height: 140px;
-  }
-
-  .work-footer-divider {
-    gap: 6px;
-    margin: 8px auto 6px;
-  }
-
-  .work-footer-text {
-    font-size: 9px;
-    line-height: 1.3;
+    margin: 0 6px;
   }
 }
 
 @media (max-width: 720px) {
-  .work-page {
-    padding: 16px 14px 20px;
-    scroll-padding-right: 6px;
-  }
-
-  .work-main-title {
-    font-size: 26px;
-  }
-
-  .work-intro {
-    font-size: 11px;
-    margin-bottom: 10px;
-  }
-
-  .projects {
-    gap: 36px;
-  }
-
   .project {
     grid-template-columns: 1fr !important;
-    margin: 0 10px;
+    margin: 0 8px;
   }
 
   .project.reverse .project-media {
@@ -349,56 +791,87 @@
     order: 0;
   }
 
-  .project-info {
-    padding: 14px 14px;
-  }
-
-  .project-title {
-    font-size: 18px;
-  }
-
-  .project-desc {
-    font-size: 11px;
-  }
-
   .project-media {
-    min-height: 160px;
+    min-height: clamp(110px, 24cqh, 170px);
   }
 }
 
-@media (max-width: 1024px) {
-  .work-page {
-    padding: 14px 14px 20px;
-    scroll-padding-right: 6px;
-  }
-
-  .work-main-title {
-    font-size: 32px;
-  }
-
-  .work-intro {
-    font-size: 13px;
-    margin-bottom: 12px;
-  }
-
-  .projects {
-    gap: 24px;
+@media (max-width: 480px) {
+  .about-scroll {
+    padding-right: 3px;
   }
 
   .project {
-    margin: 0 8px;
+    border-radius: 8px;
+    margin: 0 6px;
   }
 
   .project-info {
-    padding: 18px 20px;
+    padding: 10px 12px;
   }
 
-  .project-title {
-    font-size: 20px;
+  .project-media {
+    min-height: clamp(90px, 20cqh, 140px);
+  }
+}
+
+/* Short pages (landscape phones): drop the chrome, let panels scroll */
+@container (max-height: 420px) {
+  .work-page.work-page {
+    padding: 6px 8px 8px;
   }
 
-  .project-desc {
-    font-size: 13px;
+  .work-page .work-main-title {
+    font-size: clamp(10px, 7cqh, 20px);
+    margin: 0 0 2px;
+  }
+
+  .work-page .work-subtitle {
+    display: none;
+  }
+
+  .carla-layout {
+    overflow-y: auto;
+  }
+
+  .art-body,
+  .projects-scroll {
+    overflow-y: auto;
+  }
+
+  .carla-shot img {
+    max-height: 24cqh;
+  }
+
+  .carla-col {
+    gap: 2px;
+  }
+}
+
+@container (min-height: 1040px) {
+  .about-quote p {
+    font-size: clamp(12px, 2.45cqh, 30px);
+  }
+
+  .about-skills .about-section-title {
+    font-size: clamp(14px, 4.2cqh, 36px);
+  }
+
+  .about-skill-list li {
+    font-size: clamp(6px, 1.55cqh, 13px);
+    padding: clamp(2px, 0.7cqh, 6px) clamp(4px, 1.3cqw, 12px);
+  }
+}
+
+@container (max-height: 480px) {
+  .about-page .work-main-title {
+    font-size: clamp(11px, 5.4cqh, 22px);
+    margin: 0 0 4px;
+  }
+
+  .about-section p {
+    line-height: 1.38;
+    text-align: left;
   }
 }
 
@@ -414,6 +887,6 @@
   .projects-scroll::-webkit-scrollbar-thumb {
     background: rgba(167, 25, 25, 0.75);
     border-radius: 10px;
-    border: 4px solid #F5F0E7;
+    border: 4px solid #FAF6EC;
   }
 }
