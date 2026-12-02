@@ -237,6 +237,24 @@
   .carla-page .work-main-title {
     font-size: clamp(14px, 4cqh, 29px);
   }
+
+  /* Phones: let the photo fill the column instead of leaving a gap. */
+  .carla-col .carla-shots {
+    flex: 1 1 auto;
+    min-height: 0;
+    grid-auto-rows: 1fr;
+  }
+
+  .carla-col .carla-shot {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .carla-col .carla-shot img {
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+  }
 }
 
 @container (max-width: 430px) {
@@ -624,8 +642,6 @@
   flex: 1;
   overflow-y: auto;
   overflow-x: hidden;
-  scrollbar-width: thick;
-  scrollbar-color: rgba(167, 25, 25, 0.4) transparent;
   padding-right: 6px;
   scroll-padding-top: 10px;
   touch-action: pan-y;
@@ -727,23 +743,6 @@
   font-family: 'Libre Baskerville', Georgia, serif;
 }
 
-.projects-scroll::-webkit-scrollbar {
-  width: 20px;
-}
-
-.projects-scroll::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.projects-scroll::-webkit-scrollbar-thumb {
-  background: rgba(167, 25, 25, 0.4);
-  border-radius: 3px;
-}
-
-.projects-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(167, 25, 25, 0.65);
-}
-
 .art-body {
   flex: 1;
   min-height: 0;
@@ -776,10 +775,12 @@
 }
 
 .art-shot {
-  margin: 0;
+  width: min(78%, 470px);
+  margin: 0 auto;
   min-height: 0;
-  border: 5px solid #A71919;
-  background: #FFFFFF;
+  padding: clamp(4px, 1.2cqh, 10px);
+  border: 0;
+  background: #0a0a0a;
 }
 
 .art-shot img {
@@ -898,18 +899,51 @@
   }
 }
 
+/* Shared scrollbar treatment for the two scrolling panels */
+.projects-scroll,
+.art-shots {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(122, 27, 46, 0.45) transparent;
+}
+
+.projects-scroll::-webkit-scrollbar,
+.art-shots::-webkit-scrollbar {
+  width: 10px;
+}
+
+.projects-scroll::-webkit-scrollbar-track,
+.art-shots::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.projects-scroll::-webkit-scrollbar-thumb,
+.art-shots::-webkit-scrollbar-thumb {
+  background: rgba(122, 27, 46, 0.35);
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background-clip: padding-box;
+}
+
+.projects-scroll::-webkit-scrollbar-thumb:hover,
+.art-shots::-webkit-scrollbar-thumb:hover {
+  background: rgba(122, 27, 46, 0.6);
+  background-clip: padding-box;
+}
+
 @media (hover: none) and (pointer: coarse) {
-  .projects-scroll {
-    scrollbar-width: auto;
+  .projects-scroll,
+  .art-shots {
+    scrollbar-width: thin;
   }
 
-  .projects-scroll::-webkit-scrollbar {
-    width: 44px;
+  .projects-scroll::-webkit-scrollbar,
+  .art-shots::-webkit-scrollbar {
+    width: 12px;
   }
 
-  .projects-scroll::-webkit-scrollbar-thumb {
-    background: rgba(167, 25, 25, 0.75);
-    border-radius: 10px;
-    border: 4px solid #FAF6EC;
+  .projects-scroll::-webkit-scrollbar-thumb,
+  .art-shots::-webkit-scrollbar-thumb {
+    background: rgba(122, 27, 46, 0.55);
+    background-clip: padding-box;
   }
 }

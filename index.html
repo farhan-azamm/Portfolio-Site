@@ -280,15 +280,22 @@
       var isSingle = vw <= 1024;
       var isCompact = vw <= 1100;
 
-      // Phones: the book spans the full width and keeps an even gap above and
-      // below. Laptops: the book touches the top and bottom edges.
-      var topGap = isCompact ? vw * 0.01 : 0;
       var maxW = isSingle ? vw : Math.min(vw - 120, 1400);
 
       // Narrow screens reserve the strip the horizontal social bar sits in.
       var viewportH = getViewportHeight();
-      var barReserve = isCompact ? (viewportH <= 520 ? 72 : 104) : 0;
-      var maxH = viewportH - barReserve - topGap * 2;
+      var barReserve = 0;
+      if (isCompact) {
+        var barH = vw <= 768 ? 64 : 84;
+        if (viewportH <= 520) {
+          barH = 46;
+        }
+        barReserve = barH + (viewportH <= 520 ? 6 : 12);
+      }
+
+      // Keep an even breathing gap above and below the book on phones.
+      var gap = isCompact ? 10 : 0;
+      var maxH = viewportH - barReserve - gap * 2;
 
       var width, height;
       if (isSingle) {
@@ -300,6 +307,9 @@
         width = Math.min(maxW, maxH * (4 / 3));
         height = width * (3 / 4);
       }
+
+      // Centre the book in the space above the bar: equal gaps top and bottom.
+      var topGap = gap + Math.max(0, (maxH - height) / 2);
 
       return {
         width: width,
@@ -368,6 +378,11 @@
       setHoverPeel(true);
     });
 
+    // New pages are created without hover, so re-arm it after every turn.
+    $flipbook.on("turned", function () {
+      setHoverPeel(true);
+    });
+
     // Show the portfolio only after its images have loaded and Turn.js has
     // applied the viewport dimensions, rather than revealing partial content.
     function revealPortfolio() {
@@ -408,11 +423,20 @@
     // display mode really changed - re-applying them mid-gesture rebuilds the
     // page wrappers and swallows the tap that was turning the page.
     var resizeFrame;
+    var resizeTimer;
     var lastSettings = null;
 
     function resizeFlipbook() {
       cancelAnimationFrame(resizeFrame);
+      clearTimeout(resizeTimer);
       resizeFrame = requestAnimationFrame(function () {
+        // Never resize mid-flip: the phone address bar fires resize constantly
+        // and re-applying the size during a turn can leave the book stuck.
+        if ($flipbook.turn("animating")) {
+          resizeTimer = setTimeout(resizeFlipbook, 150);
+          return;
+        }
+
         var s = getSettings();
         var previous = lastSettings;
         lastSettings = s;
