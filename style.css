@@ -93,6 +93,12 @@ body:not(.is-loading) .loading {
     display: none;
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .loading-text span {
+        animation: none;
+    }
+}
+
 .social-links {
     position: fixed;
     top: 50%;
