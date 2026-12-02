@@ -34,6 +34,10 @@
   box-shadow: none;
 }
 
+.red {
+  color: #A71919;
+}
+
 .work-page,
 .about-page {
   position: absolute;
@@ -89,6 +93,16 @@
   padding: clamp(8px, 2cqh, 18px) clamp(10px, 2.6cqw, 22px);
 }
 
+.portfolio-page .work-main-title,
+.about-page .work-main-title,
+.carla-page .work-main-title,
+.art-page .work-main-title {
+  text-decoration: underline;
+  text-decoration-color: #A71919;
+  text-decoration-thickness: clamp(2px, 0.45cqh, 3px);
+  text-underline-offset: clamp(3px, 0.7cqh, 6px);
+}
+
 .carla-page .work-main-title {
   align-self: flex-start;
   font-size: clamp(15px, 4.8cqh, 35px);
@@ -97,8 +111,8 @@
 }
 
 .art-page .work-main-title {
-  align-self: flex-start;
-  text-align: left;
+  align-self: center;
+  text-align: center;
   font-size: clamp(15px, 5.2cqh, 38px);
   margin: 0 0 clamp(6px, 2.4cqh, 22px);
 }
@@ -127,7 +141,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: clamp(2px, 1.2cqh, 8px);
+  gap: clamp(5px, 2.1cqh, 16px);
   min-height: 0;
 }
 
@@ -141,7 +155,7 @@
 }
 
 .carla-sec {
-  padding-top: clamp(1px, 0.8cqh, 6px);
+  padding-top: clamp(3px, 1.3cqh, 10px);
 }
 
 .carla-sec h4 {
@@ -156,8 +170,8 @@
 .carla-sec p,
 .carla-sec li {
   font-family: 'Libre Baskerville', Georgia, serif;
-  font-size: clamp(9px, 2.66cqh, 30px);
-  line-height: 1.22;
+  font-size: clamp(9px, 2.6cqh, 30px);
+  line-height: 1.2;
   color: #111111;
   margin: 0 0 clamp(1px, 0.28cqh, 2px);
   text-align: left;
@@ -202,6 +216,7 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: clamp(3px, 0.8cqw, 7px);
+  margin-top: auto;
 }
 
 .carla-shot {
@@ -214,7 +229,7 @@
   display: block;
   width: 100%;
   height: auto;
-  max-height: 41cqh;
+  max-height: 30cqh;
   object-fit: cover;
 }
 
@@ -227,12 +242,20 @@
 @container (max-width: 430px) {
   .carla-sec p,
   .carla-sec li {
-    font-size: clamp(8.5px, 2.45cqh, 15.5px);
-    line-height: 1.2;
+    font-size: clamp(8px, 2.45cqh, 15.5px);
+    line-height: 1.08;
+  }
+
+  .carla-col {
+    gap: 1px;
+  }
+
+  .carla-sec {
+    padding-top: 0;
   }
 
   .carla-shot img {
-    max-height: 33cqh;
+    max-height: 22cqh;
   }
 }
 
@@ -755,7 +778,7 @@
 .art-shot {
   margin: 0;
   min-height: 0;
-  border: 1px solid rgba(122, 27, 46, 0.32);
+  border: 5px solid #A71919;
   background: #FFFFFF;
 }
 

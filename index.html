@@ -115,7 +115,7 @@
       </div>
     </div>
     <div>
-      <div class="work-page">
+      <div class="work-page portfolio-page">
         <h3 class="work-main-title">
           My <span class="red">Portfolio</span>
         </h3>
@@ -190,29 +190,24 @@
     <div>
       <div class="work-page carla-page">
         <h3 class="work-main-title">
-          Scenario Generation in <span class="red">CARLA</span>
+          Experience at <span class="red">Wipro</span>
         </h3>
 
         <div class="carla-layout">
           <div class="carla-col">
             <section class="carla-sec">
+              <p>I worked at <span class="red">Wipro</span> on a project involving the <span class="red">CARLA autonomous driving simulator</span>, focusing on trailer simulation and driving scenario generation for <span class="red">vehicle testing</span>.</p>
+            </section>
+
+            <section class="carla-sec">
               <p>CARLA is an open-source simulator that helps us create realistic driving environments to test and validate vehicles in the virtual world.</p>
             </section>
 
-            <section class="carla-sec">
-              <div class="carla-shots">
-                <figure class="carla-shot">
-                  <img src="carla1.png" alt="Truck model in Blender without colour or texture" />
-                </figure>
-              </div>
-              <p>The truck was modelled in Blender, then exported as an .fbx file and imported into CARLA.</p>
-            </section>
-
-            <section class="carla-sec">
+            <div class="carla-shots">
               <figure class="carla-shot">
-                <img src="carla3.png" alt="Articulated truck inside the CARLA simulator" />
+                <img src="carla1.png" alt="Truck model in Blender without colour or texture" />
               </figure>
-            </section>
+            </div>
           </div>
 
           <div class="carla-col carla-col-right">
@@ -226,7 +221,7 @@
             </section>
 
             <section class="carla-sec">
-              <p>We placed the truck in different real-world situations to test its behaviour and capture data from mounted sensors and cameras.</p>
+              <p>We placed the truck in different <span class="red">real world situations</span> to test its behaviour and capture data from mounted <span class="red">sensors and cameras</span>.</p>
               <ul class="carla-list">
                 <li>Pedestrian Crossing</li>
                 <li>Boulder on Road</li>
@@ -234,6 +229,12 @@
                 <li>Traffic Scenario</li>
               </ul>
             </section>
+
+            <div class="carla-shots">
+              <figure class="carla-shot">
+                <img src="carla3.png" alt="Articulated truck inside the CARLA simulator" />
+              </figure>
+            </div>
           </div>
         </div>
       </div>
@@ -245,7 +246,7 @@
         </h3>
 
         <div class="art-body">
-          <p class="art-text">Alongside software engineering, I continue to develop my artistic practice through graphite drawing and oil painting. Guided by observation, patience and consistent practice, each artwork explores light, form and expression while reflecting my ongoing journey as an artist.</p>
+          <p class="art-text">Alongside software engineering, I continue to develop my artistic practice through <span class="red">graphite drawing and oil painting</span>. Guided by observation, patience and consistent practice, each artwork explores light, form and expression while reflecting my ongoing journey as an artist.</p>
 
           <div class="art-shots">
             <figure class="art-shot">
@@ -275,17 +276,19 @@
 
     // Decide sizing + display mode based on screen width
     function getSettings() {
-      var isSingle = $(window).width() <= 1024;
-      var isCompact = $(window).width() <= 1100;
-      var maxW = Math.min(
-        isSingle ? $(window).width() * 0.98 : $(window).width() - 260,
-        isSingle ? 700 : 1400
-      );
-      // Use the full viewport height, minus the strip the social bar sits in
-      // on narrow screens (the desktop bar is vertical, so it needs no room).
+      var vw = $(window).width();
+      var isSingle = vw <= 1024;
+      var isCompact = vw <= 1100;
+
+      // Phones: the book spans the full width and keeps an even gap above and
+      // below. Laptops: the book touches the top and bottom edges.
+      var topGap = isCompact ? vw * 0.01 : 0;
+      var maxW = isSingle ? vw : Math.min(vw - 120, 1400);
+
+      // Narrow screens reserve the strip the horizontal social bar sits in.
       var viewportH = getViewportHeight();
-      var barReserve = isCompact ? (viewportH <= 520 ? 72 : 104) : 26;
-      var maxH = viewportH - barReserve;
+      var barReserve = isCompact ? (viewportH <= 520 ? 72 : 104) : 0;
+      var maxH = viewportH - barReserve - topGap * 2;
 
       var width, height;
       if (isSingle) {
@@ -301,11 +304,16 @@
       return {
         width: width,
         height: height,
+        topGap: topGap,
         display: isSingle ? "single" : "double"
       };
     }
 
+    var $stage = $(".book-stage");
     var settings = getSettings();
+
+    $stage.css("padding-top", settings.topGap);
+    lastSettings = settings;
 
     $flipbook.turn({
       width: settings.width,
@@ -395,21 +403,38 @@
       if (!remainingImages) revealPortfolio();
     }
 
-    // Re-check on resize/orientation change. Re-applying the display mode is
-    // intentional: Turn.js can retain page wrappers from the previous mode
-    // while DevTools (or a device rotation) is changing the viewport.
+    // Re-check on resize/orientation change. Mobile browsers fire resize while
+    // the address bar slides away, so only touch Turn.js when the book size or
+    // display mode really changed - re-applying them mid-gesture rebuilds the
+    // page wrappers and swallows the tap that was turning the page.
     var resizeFrame;
+    var lastSettings = null;
+
     function resizeFlipbook() {
       cancelAnimationFrame(resizeFrame);
       resizeFrame = requestAnimationFrame(function () {
         var s = getSettings();
+        var previous = lastSettings;
+        lastSettings = s;
+
+        $stage.css("padding-top", s.topGap);
+        positionSocialLinks();
+
+        if (previous &&
+          previous.display === s.display &&
+          Math.abs(previous.width - s.width) < 1 &&
+          Math.abs(previous.height - s.height) < 1) {
+          return;
+        }
+
+        if ($flipbook.turn("display") !== s.display) {
+          $flipbook.turn("display", s.display);
+        }
 
         $flipbook
-          .turn("display", s.display)
           .turn("size", s.width, s.height)
           .turn("update");
 
-        positionSocialLinks();
         setHoverPeel(true);
       });
     }
@@ -422,8 +447,13 @@
 
     // Keep the document fixed on touch devices; page turns still use Turn.js touch events.
     document.addEventListener("touchmove", function (event) {
-      var scroller = event.target.closest && event.target.closest('.projects-scroll, .art-shots, .carla-layout');
-      if (!scroller) {
+      var target = event.target;
+      var scroller = target.closest && target.closest('.projects-scroll, .art-shots, .carla-layout');
+      var inBook = target.closest && target.closest('.flipbook');
+
+      // Let Turn.js own the gesture inside the book, and let the scroll panels
+      // scroll natively; block everything else so the document cannot move.
+      if (!scroller && !inBook) {
         event.preventDefault();
       }
     }, { passive: false });
