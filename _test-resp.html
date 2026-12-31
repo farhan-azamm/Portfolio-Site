@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="work.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Quattrocento+Sans&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet" />
+  <title>Farhan Azam - Full Stack Web Developer | Portfolio | Hire Developer</title>
+  <meta name="description" content="Farhan Azam is a professional full stack web developer specializing in React JS, Node JS, and modern web development. Looking for a developer? Need a website? View portfolio and projects." />
+  <meta name="keywords" content="Farhan Azam, web developer, full stack developer, frontend developer, backend developer, Node JS developer, React JS developer, JavaScript developer, MERN stack developer, portfolio, websites, web design, web development, developer website, website needed, developer needed, hire developer, looking for developer, need a website, web developer near me, freelance developer, best web developer" />
+  <meta name="author" content="Farhan Azam" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://farhan-azam.github.io/" />
+  <meta property="og:title" content="Farhan Azam - Full Stack Web Developer" />
+  <meta property="og:description" content="Full stack web developer specializing in modern websites and web applications." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://farhan-azam.github.io/" />
+  <meta property="og:image" content="https://farhan-azam.github.io/1.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Farhan Azam - Full Stack Web Developer" />
+  <meta name="twitter:description" content="Full stack web developer specializing in modern websites and web applications." />
+  <meta name="twitter:image" content="https://farhan-azam.github.io/1.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Farhan Azam",
+    "url": "https://farhan-azam.github.io/",
+    "jobTitle": "Full Stack Web Developer",
+    "description": "Professional full stack web developer specializing in React JS, Node JS, MERN stack, and modern web development.",
+    "skills": ["Web Development", "React JS", "Node JS", "JavaScript", "HTML", "CSS", "Full Stack", "Frontend", "Backend", "MERN Stack", "Responsive Design", "Web Applications"],
+    "sameAs": [
+      "https://www.linkedin.com/in/farhan-azam-03846a236/",
+      "https://github.com/farhan-azamm",
+      "https://www.instagram.com/farhann_dev/?hl=en",
+      "https://x.com/FarhanAzamm"
+    ]
+  }
+  </script>
+</head>
+
+<body class="is-loading">
+  <canvas id="container" width="400" height="400" aria-hidden="true"></canvas>
+  <div class="loading" aria-hidden="true">
+    <div class="loading-text">
+      <span class="loading-text-words">L</span>
+      <span class="loading-text-words">O</span>
+      <span class="loading-text-words">A</span>
+      <span class="loading-text-words">D</span>
+      <span class="loading-text-words">I</span>
+      <span class="loading-text-words">N</span>
+      <span class="loading-text-words">G</span>
+    </div>
+  </div>
+  <nav class="social-links" aria-label="Social media links">
+    <a href="https://www.instagram.com/farhann_dev/?hl=en" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 448 512" width="1em" height="1em" fill="currentColor"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></a>
+    <a href="https://www.linkedin.com/in/farhan-azam-03846a236/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 448 512" width="1em" height="1em" fill="currentColor"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></svg></a>
+    <a href="https://x.com/FarhanAzamm" aria-label="X" title="X" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 512 512" width="1em" height="1em" fill="currentColor"><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/></svg></a>
+    <a href="https://www.facebook.com/profile.php?id=61584207943810" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 512 512" width="1em" height="1em" fill="currentColor"><path d="M512 256C512 114.6 397.4 0 256 0S0 114.6 0 256C0 376 82.7 476.8 194.2 504.5V334.2H141.4V256h52.8V222.3c0-87.1 39.4-127.5 125-127.5c16.2 0 44.2 3.2 55.7 6.4V172c-6-.6-16.5-1-29.6-1-42 0-58.2 15.9-58.2 57.2V256h83.6l-14.4 78.2H287V510.1C413.8 494.8 512 386.9 512 256h0z"/></svg></a>
+    <a href="https://github.com/farhan-azamm" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 496 512" width="1em" height="1em" fill="currentColor"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></a>
+    <a href="mailto:farhann.web@gmail.com" aria-label="Email" title="Email"><svg aria-hidden="true" viewBox="0 0 512 512" width="1em" height="1em" fill="currentColor"><path d="M464 64H48C21.49 64 0 85.49 0 112v288c0 26.51 21.49 48 48 48h416c26.51 0 48-21.49 48-48V112c0-26.51-21.49-48-48-48zm0 48v8.83l-208 130.42L48 120.83V112h416zM48 400V153.42l208 130.42 208-130.42V400H48z"/></svg></a>
+  </nav>
+
+  <div class="book-stage">
+  <div class="flipbook">
+    <div class="cover-page">
+      <img src="1.png" alt="" />
+      <a class="cover-turn" href="#" aria-label="Turn the page">
+        <img src="share.png" alt="Turn the page" />
+      </a>
+    </div>
+    <div>
+      <div class="work-page about-page">
+        <div class="about-scroll">
+          <div class="about-col about-col-left">
+            <div class="about-col-head">
+              <h3 class="work-main-title">
+                About<br>
+                <span class="red">Me</span>
+              </h3>
+
+              <figure class="about-portrait">
+                <img src="propic.png" alt="Portrait of Farhan Azam" onerror="this.classList.add('is-missing')" />
+              </figure>
+            </div>
+
+            <section class="about-section about-intro">
+              <p>I am a <span class="hl">Web Developer</span> passionate about building functional and visually appealing websites for businesses, artists, and individuals.</p>
+            </section>
+          </div>
+
+          <div class="about-col about-col-right">
+            <section class="about-section about-experience">
+              <p>I worked at <span class="hl">Wipro</span> on a project involving the <span class="hl">CARLA open-source autonomous driving simulator</span>, focusing on <span class="hl">trailer simulation and driving scenario generation</span> for autonomous vehicle testing.</p>
+            </section>
+
+            <section class="about-section about-quote">
+              <h4 class="about-section-title">Art &amp; Painting</h4>
+              <p>Alongside web development, I have a strong interest in art and painting, which allows me to bring creativity and an artistic perspective to my work.</p>
+            </section>
+          </div>
+
+          <section class="about-section about-skills">
+            <h4 class="about-section-title">Skills</h4>
+            <ul class="about-skill-list">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>Javascript</li>
+              <li>PHP</li>
+              <li>Node JS</li>
+              <li>ReactJS</li>
+              <li>MongoDB</li>
+              <li>MySQL</li>
+              <li>Shopify</li>
+              <li>Blender 3D</li>
+              <li>CARLA</li>
+              <li>C++</li>
+              <li>C</li>
+              <li>Python</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="work-page portfolio-page">
+        <h3 class="work-main-title">
+          My <span class="red">Portfolio</span>
+        </h3>
+
+        <p class="work-subtitle">Scroll to see some websites I have designed for my clients </p>
+
+        <div class="projects-scroll">
+          <div class="projects">
+            <a class="project" href="https://rishikadental.co.in" target="_blank" rel="noopener noreferrer">
+              <div class="project-info">
+                <h3 class="project-title">Dr. Rishika Sharma<br>Dental Clinic</h3>
+                <div class="project-line"></div>
+                <p class="project-desc">Expert dental care with modern technology and a gentle touch.</p>
+                <div class="project-cta">Click to Visit &rarr;</div>
+              </div>
+              <div class="project-media">
+                <img src="third.png" alt="Dr. Rishika Sharma Dental Clinic website screenshot" />
+              </div>
+            </a>
+
+            <a class="project reverse" href="https://shabbircars.shop" target="_blank" rel="noopener noreferrer">
+              <div class="project-media">
+                <img src="first.png" alt="Shabbir Car Rentals website screenshot" />
+              </div>
+              <div class="project-info">
+                <h3 class="project-title">Shabbir<br>Car Rentals</h3>
+                <div class="project-line"></div>
+                <p class="project-desc">Reliable cars for every journey. Safety, comfort and trust.</p>
+                <div class="project-cta">Click to Visit &rarr;</div>
+              </div>
+            </a>
+
+            <a class="project" href="https://grillparadise.co.in" target="_blank" rel="noopener noreferrer">
+              <div class="project-info">
+                <h3 class="project-title">Grill<br>Paradise</h3>
+                <div class="project-line"></div>
+                <p class="project-desc">Where fire meets flavour. Delicious food, warm ambience and unforgettable experiences.</p>
+                <div class="project-cta">Click to Visit &rarr;</div>
+              </div>
+              <div class="project-media">
+                <img src="second.png" alt="Grill Paradise restaurant website screenshot" />
+              </div>
+            </a>
+
+            <a class="project" href="https://shamsT.online" target="_blank" rel="noopener noreferrer">
+              <div class="project-info">
+                <h3 class="project-title">Shams<br>Tabrez</h3>
+                <div class="project-line"></div>
+                <p class="project-desc">Capturing moments through a creative lens. A photography portfolio that speaks through visuals.</p>
+                <div class="project-cta">Click to Visit &rarr;</div>
+              </div>
+              <div class="project-media">
+                <img src="fifth.png" alt="Shams Tabrez photographer portfolio website screenshot" />
+              </div>
+            </a>
+
+            <a class="project reverse" href="https://neofitness.pro" target="_blank" rel="noopener noreferrer">
+              <div class="project-media">
+                <img src="fourth.png" alt="Neofitness gym website screenshot" />
+              </div>
+              <div class="project-info">
+                <h3 class="project-title">Neo<br>Fitness</h3>
+                <div class="project-line"></div>
+                <p class="project-desc">Build your best self. Modern fitness training, personalized plans, and a community that pushes you forward.</p>
+                <div class="project-cta">Click to Visit &rarr;</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="work-page carla-page">
+        <h3 class="work-main-title">
+          Experience at <span class="red">Wipro</span>
+        </h3>
+
+        <div class="carla-layout">
+          <div class="carla-col">
+            <section class="carla-sec">
+              <p>I worked at <span class="red">Wipro</span> on a project involving the <span class="red">CARLA autonomous driving simulator</span>, focusing on trailer simulation and driving scenario generation for <span class="red">vehicle testing</span>.</p>
+            </section>
+
+            <section class="carla-sec">
+              <p>CARLA is an open-source simulator that helps us create realistic driving environments to test and validate vehicles in the virtual world.</p>
+            </section>
+
+            <div class="carla-shots">
+              <figure class="carla-shot">
+                <img src="carla1.png" alt="Truck model in Blender without colour or texture" />
+              </figure>
+            </div>
+          </div>
+
+          <div class="carla-col carla-col-right">
+            <section class="carla-sec">
+              <h4>The Process</h4>
+              <ol class="carla-steps">
+                <li><strong>Creating the 3D model</strong> of the truck in Blender.</li>
+                <li><strong>Importing the .fbx file</strong> from Blender into CARLA.</li>
+                <li><strong>Generating the radar data</strong> for testing.</li>
+              </ol>
+            </section>
+
+            <section class="carla-sec">
+              <p>We placed the truck in different <span class="red">real world situations</span> to test its behaviour and capture data from mounted <span class="red">sensors and cameras</span>.</p>
+              <ul class="carla-list">
+                <li>Pedestrian Crossing</li>
+                <li>Boulder on Road</li>
+                <li>Car Parked in Front</li>
+                <li>Traffic Scenario</li>
+              </ul>
+            </section>
+
+            <div class="carla-shots">
+              <figure class="carla-shot">
+                <img src="carla3.png" alt="Articulated truck inside the CARLA simulator" />
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="work-page art-page">
+        <h3 class="work-main-title">
+          Art &amp; <span class="red">Painting</span>
+        </h3>
+
+        <div class="art-body">
+          <p class="art-text">Alongside software engineering, I continue to develop my artistic practice through <span class="red">graphite drawing and oil painting</span>. Guided by observation, patience and consistent practice, each artwork explores light, form and expression while reflecting my ongoing journey as an artist.</p>
+
+          <div class="art-shots">
+            <figure class="art-shot">
+              <img src="painting1.jpg" alt="Graphite drawing by Farhan Azam" onerror="this.classList.add('is-missing')" />
+            </figure>
+            <figure class="art-shot">
+              <img src="painting2.jpg" alt="Oil painting by Farhan Azam" onerror="this.classList.add('is-missing')" />
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <img src="8.png" alt="" />
+    </div>
+  </div>
+  </div>
+
+  <script>
+    (function () {
+      var canvas = document.getElementById("container");
+      if (!canvas) return;
+
+      var points = [],
+        velocity2 = 5,
+        context = canvas.getContext("2d"),
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        radius = 10,
+        boundaryX = 400,
+        boundaryY = 400,
+        numberOfPoints = 30;
+
+      var smallScreen = window.innerWidth <= 768;
+
+      canvas.width = 400 * dpr;
+      canvas.height = 400 * dpr;
+      context.scale(dpr, dpr);
+
+      init();
+
+      function init() {
+        for (var i = 0; i < numberOfPoints; i++) {
+          createPoint();
+        }
+        for (var j = 0, l = points.length; j < l; j++) {
+          var point = points[j];
+          if (j === 0) {
+            points[j].buddy = points[points.length - 1];
+          } else {
+            points[j].buddy = points[j - 1];
+          }
+        }
+        animate();
+      }
+
+      function createPoint() {
+        var point = {}, vx2, vy2;
+        point.x = Math.random() * boundaryX;
+        point.y = Math.random() * boundaryY;
+        point.vx = (Math.floor(Math.random()) * 2 - 1) * Math.random();
+        vx2 = Math.pow(point.vx, 2);
+        vy2 = velocity2 - vx2;
+        point.vy = Math.sqrt(vy2) * (Math.random() * 2 - 1);
+        points.push(point);
+      }
+
+      function resetVelocity(point, axis, dir) {
+        var vx2, vy2;
+        if (axis === "x") {
+          point.vx = dir * Math.random();
+          vx2 = Math.pow(point.vx, 2);
+          vy2 = velocity2 - vx2;
+          point.vy = Math.sqrt(vy2) * (Math.random() * 2 - 1);
+        } else {
+          point.vy = dir * Math.random();
+          vy2 = Math.pow(point.vy, 2);
+          vx2 = velocity2 - vy2;
+          point.vx = Math.sqrt(vx2) * (Math.random() * 2 - 1);
+        }
+      }
+
+      function drawCircle(x, y) {
+        context.beginPath();
+        context.arc(x, y, radius, 0, 2 * Math.PI, false);
+        context.fillStyle = "#ff0000";
+        context.shadowColor = "#ff0000";
+        context.shadowBlur = smallScreen ? 10 : 20;
+        context.fill();
+      }
+
+      function drawLine(x1, y1, x2, y2) {
+        context.beginPath();
+        context.moveTo(x1, y1);
+        context.lineTo(x2, y2);
+        context.strokeStyle = "#ffffff";
+        context.shadowColor = "#ffffff";
+        context.shadowBlur = smallScreen ? 5 : 10;
+        context.stroke();
+      }
+
+      function draw() {
+        for (var i = 0, l = points.length; i < l; i++) {
+          var point = points[i];
+          point.x += point.vx;
+          point.y += point.vy;
+          drawCircle(point.x, point.y);
+          drawLine(point.x, point.y, point.buddy.x, point.buddy.y);
+          if (point.x < 0 + radius) {
+            resetVelocity(point, "x", 1);
+          } else if (point.x > boundaryX - radius) {
+            resetVelocity(point, "x", -1);
+          } else if (point.y < 0 + radius) {
+            resetVelocity(point, "y", 1);
+          } else if (point.y > boundaryY - radius) {
+            resetVelocity(point, "y", -1);
+          }
+        }
+      }
+
+      function animate() {
+        // Stop as soon as the portfolio is revealed: no hidden rAF loop.
+        if (!document.body.classList.contains("is-loading")) {
+          return;
+        }
+        context.clearRect(0, 0, 400, 400);
+        draw();
+        requestAnimationFrame(animate);
+      }
+    })();
+  </script>
+  <script src="jquery.js"></script>
+  <script src="turn.js"></script>
+  <script>
+    var $flipbook = $(".flipbook");
+
+    function getViewportHeight() {
+      return window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    }
+
+    // Decide sizing + display mode based on screen width
+    function getSettings() {
+      var vw = $(window).width();
+      var isSingle = vw <= 1024;
+      var isCompact = vw <= 1100;
+
+      var maxW = isSingle ? vw : Math.min(vw - 120, 1400);
+
+      // Narrow screens reserve the strip the horizontal social bar sits in.
+      var viewportH = getViewportHeight();
+      var barReserve = 0;
+      if (isCompact) {
+        var barH = vw <= 768 ? 64 : 84;
+        if (viewportH <= 520) {
+          barH = 46;
+        }
+        barReserve = barH + (viewportH <= 520 ? 6 : 12);
+      }
+
+      // Keep an even breathing gap above and below the book on phones.
+      var gap = isCompact ? 10 : 0;
+      var maxH = viewportH - barReserve - gap * 2;
+
+      var width, height;
+      if (isSingle) {
+        // Single page: match the magazine artwork's 2:3 portrait ratio.
+        width = Math.min(maxW, maxH * (2 / 3));
+        height = width * (3 / 2);
+      } else {
+        // Two 2:3 pages side by side create a 4:3 book.
+        width = Math.min(maxW, maxH * (4 / 3));
+        height = width * (3 / 4);
+      }
+
+      // Centre the book in the space above the bar: equal gaps top and bottom.
+      var topGap = gap + Math.max(0, (maxH - height) / 2);
+
+      return {
+        width: width,
+        height: height,
+        topGap: topGap,
+        display: isSingle ? "single" : "double"
+      };
+    }
+
+    var $stage = $(".book-stage");
+    var settings = getSettings();
+
+    $stage.css("padding-top", settings.topGap);
+    lastSettings = settings;
+
+    $flipbook.turn({
+      width: settings.width,
+      height: settings.height,
+      display: settings.display,
+      autoCenter: false,
+      duration: 80,
+      acceleration: true,
+      gradients: true
+    });
+
+    $(".cover-turn").on("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      $flipbook.turn("next");
+    });
+
+    var $socialLinks = $(".social-links");
+
+    function positionSocialLinks() {
+      if ($(window).width() <= 1100) {
+        $socialLinks.css("left", "");
+        return;
+      }
+
+      var bookLeft = $flipbook.offset().left;
+      var panelWidth = $socialLinks.outerWidth();
+      $socialLinks.css("left", Math.max(16, bookLeft - panelWidth - 24));
+    }
+
+    positionSocialLinks();
+
+    // Hover peel: lift the corner slightly when the pointer approaches it.
+    var canHoverPeel = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+    function setHoverPeel(on) {
+      if (!canHoverPeel) {
+        return;
+      }
+      $flipbook.find(".page").each(function () {
+        $(this).flip("hover", on);
+      });
+    }
+
+    setHoverPeel(true);
+
+    $flipbook.on("mouseleave", function () {
+      setHoverPeel(false);
+    });
+
+    $flipbook.on("mouseenter", function () {
+      setHoverPeel(true);
+    });
+
+    // New pages are created without hover, so re-arm it after every turn.
+    $flipbook.on("turned", function () {
+      setHoverPeel(true);
+    });
+
+    // Show the portfolio only after its images have loaded and Turn.js has
+    // applied the viewport dimensions, rather than revealing partial content.
+    // The loader also gets a minimum run time so it never just flashes.
+    function revealPortfolio() {
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          $flipbook.addClass("is-ready");
+          $("body").removeClass("is-loading");
+          window.setTimeout(function () {
+            if (typeof window.showPaymentWarning === "function") {
+              window.showPaymentWarning();
+            }
+          }, 5000);
+        });
+      });
+    }
+
+    var $images = $flipbook.find("img");
+
+    // Dragging an image would otherwise show the browser's ghost copy.
+    $images.attr("draggable", false);
+
+    var remainingImages = $images.length;
+
+    if (!remainingImages) {
+      revealPortfolio();
+    } else {
+      $images.each(function () {
+        if (this.complete) {
+          remainingImages--;
+        } else {
+          $(this).one("load error", function () {
+            remainingImages--;
+            if (!remainingImages) revealPortfolio();
+          });
+        }
+      });
+
+      if (!remainingImages) revealPortfolio();
+    }
+
+    // Re-check on resize/orientation change. Mobile browsers fire resize while
+    // the address bar slides away, so only touch Turn.js when the book size or
+    // display mode really changed - re-applying them mid-gesture rebuilds the
+    // page wrappers and swallows the tap that was turning the page.
+    var resizeFrame;
+    var resizeTimer;
+    var lastSettings = null;
+
+    function resizeFlipbook() {
+      cancelAnimationFrame(resizeFrame);
+      clearTimeout(resizeTimer);
+      resizeFrame = requestAnimationFrame(function () {
+        // Never resize mid-flip: the phone address bar fires resize constantly
+        // and re-applying the size during a turn can leave the book stuck.
+        if ($flipbook.turn("animating")) {
+          resizeTimer = setTimeout(resizeFlipbook, 150);
+          return;
+        }
+
+        var s = getSettings();
+        var previous = lastSettings;
+        lastSettings = s;
+
+        $stage.css("padding-top", s.topGap);
+        positionSocialLinks();
+
+        if (previous &&
+          previous.display === s.display &&
+          Math.abs(previous.width - s.width) < 1 &&
+          Math.abs(previous.height - s.height) < 1) {
+          return;
+        }
+
+        if ($flipbook.turn("display") !== s.display) {
+          $flipbook.turn("display", s.display);
+        }
+
+        $flipbook
+          .turn("size", s.width, s.height)
+          .turn("update");
+
+        setHoverPeel(true);
+      });
+    }
+
+    $(window).on("resize orientationchange", resizeFlipbook);
+
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", resizeFlipbook);
+    }
+
+    // Keep the document fixed on touch devices; page turns still use Turn.js touch events.
+    document.addEventListener("touchmove", function (event) {
+      var target = event.target;
+      var scroller = target.closest && target.closest('.projects-scroll, .art-shots, .carla-layout, .payment-warning__card');
+      var inBook = target.closest && target.closest('.flipbook');
+
+      // Let Turn.js own the gesture inside the book, and let the scroll panels
+      // scroll natively; block everything else so the document cannot move.
+      if (!scroller && !inBook) {
+        event.preventDefault();
+      }
+    }, { passive: false });
+
+    window.addEventListener("wheel", function (event) {
+      var scroller = event.target.closest && event.target.closest('.projects-scroll, .art-shots, .carla-layout, .payment-warning__card');
+
+      if (scroller) {
+        const atTop = scroller.scrollTop <= 0;
+        const atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1;
+        if ((atTop && event.deltaY < 0) || (atBottom && event.deltaY > 0)) {
+          return;
+        }
+        event.preventDefault();
+        scroller.scrollTop += event.deltaY || event.detail || 0;
+      } else {
+        event.preventDefault();
+      }
+    }, { passive: false });
+
+    window.addEventListener("keydown", function (event) {
+      var scrollKeys = [" ", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"];
+
+      if (scrollKeys.indexOf(event.key) === -1) {
+        return;
+      }
+
+      // Let focused scroll panels keep their native keyboard scrolling.
+      if (event.target.closest && event.target.closest('.projects-scroll, .art-shots, .carla-layout, .payment-warning__card')) {
+        return;
+      }
+
+      event.preventDefault();
+    });
+
+    window.addEventListener("scroll", function () {
+      window.scrollTo(0, 0);
+    }, { passive: true });
+  </script>
+
+  <div class="payment-warning" id="paymentWarning" role="alertdialog" aria-modal="true" aria-labelledby="paymentWarningTitle" aria-describedby="paymentWarningText" hidden>
+    <div class="payment-warning__scrim"></div>
+    <div class="payment-warning__card">
+      <div class="payment-warning__stamp" aria-hidden="true">Original accounts only</div>
+
+      <div class="payment-warning__alert">
+        <svg class="payment-warning__alert-icon" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M256 8 16 464h480L256 8Zm0 160a24 24 0 1 0 0 48 24 24 0 0 0 0-48Zm0 144a24 24 0 1 0 0 48 24 24 0 0 0 0-48Z"/></svg>
+        <span data-lang-text="en" lang="en">Payment safety warning</span>
+        <span data-lang-text="hi" lang="hi" hidden>भुगतान सुरक्षा चेतावनी</span>
+        <span data-lang-text="ur" lang="ur" dir="rtl" hidden>ادائیگی سیفٹ وارننگ</span>
+      </div>
+
+      <div class="payment-warning__lang" role="group" aria-label="Warning language">
+        <button type="button" class="payment-warning__lang-btn is-active" data-lang-set="en" aria-pressed="true">English</button>
+        <button type="button" class="payment-warning__lang-btn" data-lang-set="hi" aria-pressed="false" lang="hi">हिंदी</button>
+        <button type="button" class="payment-warning__lang-btn" data-lang-set="ur" aria-pressed="false" lang="ur">اردو</button>
+      </div>
+
+      <h2 class="payment-warning__title" id="paymentWarningTitle">
+        <span data-lang-text="en" lang="en">Stop. Verify the <span class="payment-warning__highlight">real account</span> before you pay.</span>
+        <span data-lang-text="hi" lang="hi" hidden>रुकिए। भुगतान करने से पहले <span class="payment-warning__highlight">असली अकाउंट</span> की जाँच करें।</span>
+        <span data-lang-text="ur" lang="ur" dir="rtl" hidden>رکئے۔ ادائیگی سے پہلے <span class="payment-warning__highlight">اصل اکاؤنٹ</span> کی تصدیق کریں۔</span>
+      </h2>
+
+      <p class="payment-warning__text" id="paymentWarningText">
+        <span data-lang-text="en" lang="en">I only reach out to clients through my original <strong>Instagram</strong>, <strong>Facebook</strong> and <strong>X</strong> IDs. Before making any payment, make sure it is the real ID.</span>
+        <span data-lang-text="hi" lang="hi" hidden>मैं केवल अपने मूल <strong>Instagram</strong>, <strong>Facebook</strong> और <strong>X</strong> ID के ज़रिए क्लाइंट्स से संपर्क करता हूँ। कोई भी भुगतान करने से पहले सुनिश्चित करें कि यह असली ID है।</span>
+        <span data-lang-text="ur" lang="ur" dir="rtl" hidden>میں صرف اپنے اصل <strong>Instagram</strong>, <strong>Facebook</strong> اور <strong>X</strong> ID کے ذریعے کلائنٹس سے رابطہ کرتا ہوں۔ کسی بھی ادائیگی سے پہلے یہ یقینی بنیں کہ یہ اصل ID ہے۔</span>
+      </p>
+
+      <p class="payment-warning__text payment-warning__text--small">
+        <span data-lang-text="en" lang="en">Do not send money to a different handle, email or link. Compare the exact username or ID with the official accounts below. If it does not match, <strong>do not pay</strong>.</span>
+        <span data-lang-text="hi" lang="hi" hidden>किसी अलग हैंडल, ईमेल या लिंक को पैसे मत भेजें। नीचे दिए आधिकारिक अकाउंट्स के साथ सटीक यूज़रनेम या ID की तुलना करें। अगर यह मेल नहीं खाता, तो <strong>भुगतान मत करें</strong>।</span>
+        <span data-lang-text="ur" lang="ur" dir="rtl" hidden>کسی دوسرے ہینڈل، ای میل یا لنک کو پیسہ نہیں بھیجیں۔ نیچے دیے گئے آفیشل اکاؤنٹس کے ساتھ ایک جیسی یوزر نام یا ID کا موازنہ کریں۔ اگر مطابقت نہیں رکھتی، تو <strong>ادائیگی نہ کریں</strong>۔</span>
+      </p>
+
+      <div class="payment-warning__accounts" aria-label="Official accounts">
+        <a class="payment-warning__account" href="https://www.instagram.com/farhann_dev/?hl=en" target="_blank" rel="noopener noreferrer">
+          <span class="payment-warning__icon payment-warning__icon--instagram" aria-hidden="true">
+            <svg viewBox="0 0 448 512" fill="currentColor"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg>
+          </span>
+          <span class="payment-warning__account-meta">
+            <span class="payment-warning__account-name">Instagram</span>
+            <span class="payment-warning__account-handle">@farhann_dev</span>
+          </span>
+          <span class="payment-warning__official">
+            <svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M256 8C122 8 32 112 32 256s90 248 224 248 224-104 224-248S390 8 256 8zm0 448C141 456 32 347 32 256s109-200 224-200 224 109 224 200-109 224-224 224zM352 272 288 336 160 208l32-32 144 144 112-112 32 32z"/></svg>
+            Official
+          </span>
+        </a>
+
+        <a class="payment-warning__account" href="https://www.facebook.com/profile.php?id=61584207943810" target="_blank" rel="noopener noreferrer">
+          <span class="payment-warning__icon payment-warning__icon--facebook" aria-hidden="true">
+            <svg viewBox="0 0 512 512" fill="currentColor"><path d="M512 256C512 114.6 397.4 0 256 0S0 114.6 0 256C0 376 82.7 476.8 194.2 504.5V334.2H141.4V256h52.8V222.3c0-87.1 39.4-127.5 125-127.5c16.2 0 44.2 3.2 55.7 6.4V172c-6-.6-16.5-1-29.6-1-42 0-58.2 15.9-58.2 57.2V256h83.6l-14.4 78.2H287V510.1C413.8 494.8 512 386.9 512 256h0z"/></svg>
+          </span>
+          <span class="payment-warning__account-meta">
+            <span class="payment-warning__account-name">Facebook</span>
+            <span class="payment-warning__account-handle">Profile ID 61584207943810</span>
+          </span>
+          <span class="payment-warning__official">
+            <svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M256 8C122 8 32 112 32 256s90 248 224 248 224-104 224-248S390 8 256 8zm0 448C141 456 32 347 32 256s109-200 224-200 224 109 224 200-109 224-224 224zM352 272 288 336 160 208l32-32 144 144 112-112 32 32z"/></svg>
+            Official
+          </span>
+        </a>
+
+        <a class="payment-warning__account" href="https://x.com/FarhanAzamm" target="_blank" rel="noopener noreferrer">
+          <span class="payment-warning__icon payment-warning__icon--x" aria-hidden="true">
+            <svg viewBox="0 0 512 512" fill="currentColor"><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/></svg>
+          </span>
+          <span class="payment-warning__account-meta">
+            <span class="payment-warning__account-name">X</span>
+            <span class="payment-warning__account-handle">@FarhanAzamm</span>
+          </span>
+          <span class="payment-warning__official">
+            <svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M256 8C122 8 32 112 32 256s90 248 224 248 224-104 224-248S390 8 256 8zm0 448C141 456 32 347 32 256s109-200 224-200 224 109 224 200-109 224-224 224zM352 272 288 336 160 208l32-32 144 144 112-112 32 32z"/></svg>
+            Official
+          </span>
+        </a>
+      </div>
+
+      <button class="payment-warning__confirm" type="button">
+        <span data-lang-text="en" lang="en">I understand — I’ll verify before paying</span>
+        <span data-lang-text="hi" lang="hi" hidden>मैंने समझ लिया — भुगतान से पहले जाँच लें</span>
+        <span data-lang-text="ur" lang="ur" dir="rtl" hidden>میں نے سمجھ لیا — ادائیگی سے پہلے تصدیق کریں</span>
+        <svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M449 256a24 24 0 0 1-24 24H120l93 93a24 24 0 0 1-34 34l-160-160a24 24 0 0 1 0-34l160-160a24 24 0 0 1 34 34l-93 93h305a24 24 0 0 1 24 24z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var warning = document.getElementById("paymentWarning");
+      if (!warning) return;
+
+      var confirmButton = warning.querySelector(".payment-warning__confirm");
+      var langButtons = warning.querySelectorAll(".payment-warning__lang-btn");
+      var langTexts = warning.querySelectorAll("[data-lang-text]");
+      var isOpen = false;
+      var book = document.querySelector(".book-stage");
+      var socialLinks = document.querySelector(".social-links");
+
+      function setLanguage(lang) {
+        for (var i = 0; i < langButtons.length; i++) {
+          var active = langButtons[i].getAttribute("data-lang-set") === lang;
+          langButtons[i].classList.toggle("is-active", active);
+          langButtons[i].setAttribute("aria-pressed", active ? "true" : "false");
+        }
+        for (var j = 0; j < langTexts.length; j++) {
+          langTexts[j].hidden = langTexts[j].getAttribute("data-lang-text") !== lang;
+        }
+      }
+
+      for (var k = 0; k < langButtons.length; k++) {
+        langButtons[k].addEventListener("click", function () {
+          setLanguage(this.getAttribute("data-lang-set"));
+        });
+      }
+
+      var browserLanguage = (navigator.language || navigator.userLanguage || "en").toLowerCase();
+      var initialLanguage = browserLanguage.indexOf("hi") === 0 ? "hi" : browserLanguage.indexOf("ur") === 0 ? "ur" : "en";
+      setLanguage(initialLanguage);
+
+      function openWarning() {
+        if (isOpen) return;
+        isOpen = true;
+        warning.hidden = false;
+        document.body.classList.add("warning-open");
+        if (book) book.inert = true;
+        if (socialLinks) socialLinks.inert = true;
+        if (confirmButton) {
+          window.setTimeout(function () {
+            confirmButton.focus();
+          }, 120);
+        }
+      }
+
+      function closeWarning() {
+        if (!isOpen) return;
+        isOpen = false;
+        warning.hidden = true;
+        document.body.classList.remove("warning-open");
+        if (book) book.inert = false;
+        if (socialLinks) socialLinks.inert = false;
+        var returnTarget = document.querySelector(".cover-turn");
+        if (returnTarget) returnTarget.focus();
+      }
+
+      warning.addEventListener("click", function (event) {
+        if (event.target.closest(".payment-warning__confirm")) {
+          closeWarning();
+        }
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (!isOpen) return;
+
+        if (event.key === "Escape") {
+          event.preventDefault();
+          closeWarning();
+          return;
+        }
+
+        if (event.key !== "Tab") return;
+
+        var focusable = warning.querySelectorAll('a[href], button:not([disabled])');
+        if (!focusable.length) return;
+
+        var first = focusable[0];
+        var last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && (document.activeElement === first || !warning.contains(document.activeElement))) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && (document.activeElement === last || !warning.contains(document.activeElement))) {
+          event.preventDefault();
+          first.focus();
+        }
+      });
+
+      window.showPaymentWarning = openWarning;
+    })();
+  </script>
+
+<script>
+window.addEventListener("error", function (e) { var o=document.createElement("pre"); o.id="test-error"; o.textContent="JS ERROR: "+e.message; document.body.appendChild(o); });
+window.addEventListener("load", function () {
+  setTimeout(function () {
+    var w = document.getElementById("paymentWarning");
+    var card = w.querySelector(".payment-warning__card");
+    var lang = w.querySelector(".payment-warning__lang");
+    var alertEl = w.querySelector(".payment-warning__alert");
+    var overflow = [];
+    var all = card.querySelectorAll("*");
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i];
+      if (el.scrollWidth > el.clientWidth + 1) overflow.push(el.className || el.tagName);
+    }
+    var accounts = [];
+    var accs = card.querySelectorAll(".payment-warning__account");
+    for (var j = 0; j < accs.length; j++) {
+      var a = accs[j];
+      accounts.push({ cls: a.className, w: Math.round(a.getBoundingClientRect().width), sw: a.scrollWidth, cw: a.clientWidth, overflow: a.scrollWidth > a.clientWidth + 1 });
+    }
+    var out = {
+      viewport: { w: window.innerWidth, h: window.innerHeight },
+      card: { x: Math.round(card.getBoundingClientRect().x), y: Math.round(card.getBoundingClientRect().y), w: Math.round(card.getBoundingClientRect().width), h: Math.round(card.getBoundingClientRect().height), sw: card.scrollWidth, cw: card.clientWidth, overflow: card.scrollWidth > card.clientWidth + 1 },
+      lang: { w: Math.round(lang.getBoundingClientRect().width), sw: lang.scrollWidth, cw: lang.clientWidth, overflow: lang.scrollWidth > lang.clientWidth + 1 },
+      alert: { w: Math.round(alertEl.getBoundingClientRect().width), sw: alertEl.scrollWidth, cw: alertEl.clientWidth, overflow: alertEl.scrollWidth > alertEl.clientWidth + 1 },
+      accounts: accounts,
+      overflows: overflow
+    };
+    var pre = document.createElement("pre"); pre.id = "test-result"; pre.textContent = JSON.stringify(out); document.body.appendChild(pre);
+  }, 7000);
+});
+</script>
+</body>
+
+</html>
